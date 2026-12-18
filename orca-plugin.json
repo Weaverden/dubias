@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "dubias",
+  "name": "Dubias",
+  "version": "0.1.0",
+  "description": "Ручной разбор ответов модели по эталонной библиотеке Dubias: проверка отпечатка чисел и ранжирование похожих моделей в боковой панели. Без API-ключей и запросов к провайдерам моделей.",
+  "author": {
+    "name": "Weaverden",
+    "url": "https://github.com/Weaverden"
+  },
+  "repository": "https://github.com/Weaverden/dubias",
+  "license": "MIT",
+  "homepage": "https://lm.ikale.io",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "orca-plugin/src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "dubias",
+        "title": "Dubias — отпечаток модели",
+        "icon": "gauge",
+        "entry": "orca-plugin/src/panel.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "capabilities": []
+}

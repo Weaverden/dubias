@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dubias — отпечаток модели</title>
+    <style>
+      /* Orca injects its theme as --orca-* variables and puts a light/dark class on
+         <html>. Everything here styles from those, so the panel follows the app theme.
+         Every class is prefixed `dub-`: the frame also carries Orca's own base
+         stylesheet, and short names would collide with it. */
+      :root,
+      html.dark {
+        color-scheme: dark;
+      }
+      html.light {
+        color-scheme: light;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--orca-background, transparent);
+      }
+      body {
+        color: var(--orca-foreground);
+        font-family: var(--orca-font-sans, system-ui, sans-serif);
+        font-size: 12.5px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .dub-page {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        box-sizing: border-box;
+      }
+      .dub-title {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .dub-intro {
+        margin: 0;
+        color: var(--orca-muted-foreground);
+        line-height: 1.45;
+      }
+      .dub-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-weight: 600;
+      }
+      .dub-reply {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .dub-reply-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-weight: 600;
+      }
+      .dub-reply-head input {
+        width: 84px;
+        flex: 0 0 auto;
+      }
+      .dub-reply-count {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 400;
+        color: var(--orca-muted-foreground);
+      }
+      .dub-field .dub-hint {
+        font-weight: 400;
+        color: var(--orca-muted-foreground);
+      }
+      .dub-page input,
+      .dub-page textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        border: 1px solid var(--orca-input, var(--orca-border));
+        border-radius: var(--orca-radius, 6px);
+        background: var(--orca-card);
+        color: var(--orca-card-foreground);
+        font: inherit;
+        font-weight: 400;
+      }
+      .dub-page textarea {
+        min-height: 64px;
+        resize: vertical;
+        line-height: 1.4;
+      }
+      .dub-page input:focus-visible,
+      .dub-page textarea:focus-visible {
+        outline: 2px solid var(--orca-ring);
+        outline-offset: 1px;
+      }
+      .dub-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dub-run {
+        padding: 6px 14px;
+        border: 1px solid var(--orca-input, var(--orca-border));
+        border-radius: var(--orca-radius, 6px);
+        background: var(--orca-card);
+        color: var(--orca-card-foreground);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .dub-run:hover:not(:disabled) {
+        border-color: var(--orca-ring);
+      }
+      .dub-run:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .dub-keys-hint {
+        color: var(--orca-muted-foreground);
+      }
+      .dub-error {
+        margin: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--orca-border);
+        border-radius: var(--orca-radius, 6px);
+        background: var(--orca-card);
+        color: var(--orca-destructive, var(--orca-foreground));
+        line-height: 1.45;
+      }
+      .dub-result {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .dub-result.dub-visible {
+        display: flex;
+      }
+      .dub-section-title {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .dub-verdict {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .dub-diagnostics {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.55;
+      }
+      .dub-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .dub-table th,
+      .dub-table td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--orca-border);
+        text-align: left;
+        vertical-align: top;
+      }
+      .dub-table th {
+        color: var(--orca-muted-foreground);
+        font-weight: 600;
+      }
+      .dub-table .dub-num {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .dub-table tr.dub-top td {
+        font-weight: 600;
+      }
+      .dub-model {
+        overflow-wrap: anywhere;
+      }
+      .dub-family {
+        color: var(--orca-muted-foreground);
+      }
+      .dub-meta {
+        margin: 0;
+        color: var(--orca-muted-foreground);
+        line-height: 1.45;
+      }
+      .dub-note {
+        margin: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--orca-border);
+        border-radius: var(--orca-radius, 6px);
+        color: var(--orca-muted-foreground);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dub-page">
+      <h1 class="dub-title">Dubias — отпечаток модели</h1>
+      <p class="dub-intro">
+        Вставьте ответы модели на задачу «перечисли N целых чисел от 1 до 355» и рядом с каждым укажите,
+        сколько чисел просила его задача. Панель проверит каждый ответ и покажет, на какие модели
+        эталонной библиотеки похож отпечаток чисел. API-ключи не нужны: расчёт полностью локальный.
+      </p>
+      <div class="dub-reply">
+        <div class="dub-reply-head">
+          <label for="dub-reply-0">Ответ 1</label>
+          <span class="dub-reply-count">
+            <label for="dub-expected-0">запрошено</label>
+            <input id="dub-expected-0" type="number" value="300" min="1" step="1" inputmode="numeric" />
+          </span>
+        </div>
+        <textarea id="dub-reply-0" rows="4" placeholder="Числа из ответа модели…"></textarea>
+      </div>
+      <div class="dub-reply">
+        <div class="dub-reply-head">
+          <label for="dub-reply-1">Ответ 2</label>
+          <span class="dub-reply-count">
+            <label for="dub-expected-1">запрошено</label>
+            <input id="dub-expected-1" type="number" value="300" min="1" step="1" inputmode="numeric" />
+          </span>
+        </div>
+        <textarea id="dub-reply-1" rows="4" placeholder="Второй независимый ответ той же модели…"></textarea>
+      </div>
+      <div class="dub-reply">
+        <div class="dub-reply-head">
+          <label for="dub-reply-2">Ответ 3</label>
+          <span class="dub-reply-count">
+            <label for="dub-expected-2">запрошено</label>
+            <input id="dub-expected-2" type="number" value="300" min="1" step="1" inputmode="numeric" />
+          </span>
+        </div>
+        <textarea id="dub-reply-2" rows="4" placeholder="Третий независимый ответ той же модели…"></textarea>
+      </div>
+      <div class="dub-actions">
+        <button id="dub-run" class="dub-run" type="button">Рассчитать</button>
+        <span class="dub-keys-hint">Ctrl+Enter — расчёт</span>
+      </div>
+      <p id="dub-error" class="dub-error" role="alert" hidden></p>
+      <div id="dub-result" class="dub-result"></div>
+      <p class="dub-note">
+        Ранжирование не доказывает, какая модель ответила: это только ближайшие модели эталонной
+        библиотеки Dubias. Модель вне библиотеки также получит «самого похожего» кандидата. Для уверенности
+        нужны несколько независимых ответов при одинаковых настройках запроса и другие свидетельства.
+      </p>
+    </div>
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+---
+title: Orca plugin
+description: Put Dubias manual scoring in the Orca sidebar, paste collected replies, and read the reference ranking locally.
+icon: Puzzle
+---
+
+The Orca plugin puts [manual scoring](../sdk/index.mdx) in the Orca right sidebar. You paste one to three model replies you have already collected, and the plugin scores them locally with the reference bank and detector in this repository's `data/`. No API key is needed, and the plugin sends no requests to any model service.
+
+## Install
+
+```sh
+orca plugin install Weaverden/dubias@orca-plugin
+```
+
+This installs from this fork: `orca-plugin.json` sits at the repository root and points at the worker and panel in `orca-plugin/src/`. Orca first lists the access the plugin asks for and requires fingerprint approval; this plugin declares no `capabilities`, and the panel only exchanges messages with its own worker.
+
+## Use
+
+1. Open the "Dubias — отпечаток модели" panel in the right sidebar.
+2. Paste one to three replies, each from an independent generation under the same request settings.
+3. Next to each reply, enter how many integers its challenge asked for, usually 292 to 332.
+4. Click "Рассчитать", or press Ctrl+Enter.
+
+The panel first reports, per reply, how many integers between 1 and 355 it found and whether it meets the minimum `max(80, ceil(requested × 0.55))`. It then shows the reference ranking: the closest model, its family, the ranking score, and, when all three replies are valid, the top candidate's probability.
+
+## Reading the result
+
+- **Full ranking** when all three replies are valid; the top probability, when present, is a closed-set value inside the reference bank.
+- **Partial ranking** with one or two valid replies, and no probability.
+- **Unscorable** when no reply meets the minimum.
+- **Not a model reply** when the number sequence does not resemble reference answers, as with generated or shuffled numbers; no ranking is produced.
+
+<Callout type="warn" title="A ranking is not proof of identity">
+  The result is a closed-set ranking inside the reference bank. A model outside the bank still gets a closest candidate. To judge whether a channel is trustworthy, fix the request settings, repeat several rounds, and combine other evidence. See the [disclaimer](../disclaimer.mdx).
+</Callout>
+
+## Scope
+
+The plugin does not reimplement scoring: its worker calls `analyzeSharedOutputs` from `shared/` and reads `unified_bank.json` and `shared_detector.bin` from the repository's `data/` directory. It offers no live API detection, tokenizer probe, or multi-round runs; for more rounds, paste each round's replies again.
