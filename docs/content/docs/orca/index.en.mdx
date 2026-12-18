@@ -8,11 +8,13 @@ The Orca plugin puts [manual scoring](../sdk/index.mdx) in the Orca right sideba
 
 ## Install
 
+The whole repository exceeds Orca's 50 MB per-plugin size limit, so it cannot be installed directly from this repository root. Install the slim package generated from this fork instead. The slim package contains only the files the worker reads: verbatim copies of the scoring code from `shared/`, the complete `data/shared_detector.bin`, and a slim `data/unified_bank.json` keeping only the fields scoring uses, about 12 MB in total. On this machine it lives at `E:\Projects\Personal\orca-dubias`:
+
 ```sh
-orca plugin install Weaverden/dubias@orca-plugin
+orca plugin install E:\Projects\Personal\orca-dubias
 ```
 
-This installs from this fork: `orca-plugin.json` sits at the repository root and points at the worker and panel in `orca-plugin/src/`. Orca first lists the access the plugin asks for and requires fingerprint approval; this plugin declares no `capabilities`, and the panel only exchanges messages with its own worker.
+Orca first lists the access the plugin asks for and requires fingerprint approval; this plugin declares no `capabilities`, and the panel only exchanges messages with its own worker. The `orca-plugin/` directory in this repository is the same plugin in full-source form; the slim package is generated from it.
 
 ## Use
 

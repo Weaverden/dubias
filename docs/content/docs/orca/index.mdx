@@ -8,11 +8,13 @@ Orca 插件把[手动评分](../sdk/index.mdx)放进 Orca 右侧栏。你粘贴�
 
 ## 安装
 
+整个仓库超过 Orca 对单个插件的 50 MB 大小限制，无法从本仓库根目录直接安装；请安装从本 fork 生成的瘦身包。瘦身包只包含 worker 实际读取的文件：`shared/` 里评分代码的原样副本、完整的 `data/shared_detector.bin`，以及只保留评分所需字段的瘦身版 `data/unified_bank.json`，总量约 12 MB。在这台机器上它位于 `E:\Projects\Personal\orca-dubias`：
+
 ```sh
-orca plugin install Weaverden/dubias@orca-plugin
+orca plugin install E:\Projects\Personal\orca-dubias
 ```
 
-这是本 fork 的安装源：`orca-plugin.json` 在仓库根目录，指向 `orca-plugin/src/` 里的 worker 和面板。Orca 会先列出插件申请的访问并要求确认指纹；这个插件的 `capabilities` 为空，面板只和自己的 worker 交换消息。
+Orca 会先列出插件申请的访问并要求确认指纹；这个插件的 `capabilities` 为空，面板只和自己的 worker 交换消息。本仓库里的 `orca-plugin/` 是同一插件的完整源码形态，瘦身包由它生成。
 
 ## 使用
 
